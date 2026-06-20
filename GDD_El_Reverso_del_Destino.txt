@@ -1,0 +1,134 @@
+================================================================================
+          DOCUMENTO DE DISEÑO DE VIDEOJUEGO (GDD): EL REVERSO DEL DESTINO
+================================================================================
+
+1. PREMISA GENERAL Y CORE JUGABLE
+--------------------------------------------------------------------------------
+* Género: RPG Táctico / Action RPG por Turnos (Estilo JRPG clásico moderno).
+* Hardware Objetivo: PC de recursos ultra-bajos (Optimizado para procesador AMD A6, 
+  4GB de RAM y Gráfica Radeon R4 de 500MB en modo Compatibilidad de Godot 4).
+* Estética Visual Sugerida: Low Poly (Pocos polígonos, estilo Incarnam de Dofus) 
+  con colores planos y texturas de 512x512 para un rendimiento extremo a 60 FPS.
+* Formato de Combate: Enfrentamientos de escuadrones 5 contra 5 ordenados de forma 
+  dinámica mediante la estadística de Velocidad (VEL) en una Línea de Tiempo.
+
+2. CATÁLOGO DE PERSONAJES (RAZAS, CLASES Y ROLES)
+--------------------------------------------------------------------------------
+El juego cuenta con 5 héroes bases invocados, cada uno con una función táctica:
+
+* GRADIUS (Raza: Humano del Viejo Mundo)
+  - Árbol de Habilidades: Permite especializarlo en dos ramas mecánicas:
+    a) Gladiador: Rol de tanque puro de mitigación. Usa armadura de placas pesada 
+       y mandoble. Atrae el daño (Taunt) y mitiga los impactos con su defensa.
+    b) Asesino: Rol de tanque de evasión. Usa cuero y espadas dobles rápidas. 
+       Su probabilidad de esquive (Evade) sube drásticamente.
+  - Pasiva de Combate: Por cada golpe recibido o esquivado con éxito, su Barra 
+    de Límite se llena masivamente. Su daño base es leve contra corazas pesadas.
+
+* MALAKOR (Raza: Elfo Oscuro)
+  - Clase: Mago Elemental Oscuro.
+  - Rol: Soporte Ofensivo / Cerebro Táctico. No ataca directamente al inicio; su 
+    función principal es gastar Maná (MP) para usar "Sintonía Elemental", 
+    imbuyendo las armas y flechas físicas de sus aliados con elementos.
+
+* KAELEN (Raza: Elfo de los Bosques)
+  - Clase: Arquero Místico / Francotirador.
+  - Rol: Daño a Larga Distancia (DPS). Su pasiva "Ojo del Halcón" le permite ver 
+    puntos débiles ocultos en los jefes y saltarse la fila de vanguardia enemiga.
+
+* ZACK (Raza: Enano de las Montañas)
+  - Clase: Aventurero del Azar / Ludópata.
+  - Rol: El Comodín Impredecible. Sus golpes físicos normales hacen daño reducido. 
+    Su jugabilidad se basa en el comando de Dados (16.6% por cara):
+    - Dado 1: Daño físico base leve.
+    - Dado 2: Impacto Acrobático (Daño en área y derribo).
+    - Dado 3: Combo Cruzado (Copia el elemento del Mago y mete Plus Doble de daño).
+    - Dado 4: Eco Sanador (Expande el rango de cura de Lumina a toda la arena).
+    - Dado 5: Domador (Controla a un monstruo enemigo por 1 turno).
+    - Dado 6: Furia Cósmica (El Destructor de Mundos. Daño masivo instantáneo).
+
+* LUMINA (Raza: Humana Común)
+  - Clase: Sacerdotisa de Iglesia / Maga Blanca.
+  - Rol: Sanadora (Healer) y Limpieza de Estados. Sus ataques de luz hacen daño 
+    reducido. Su barra de límite se sobrecarga un 25% por cada debuff que limpia.
+
+3. DINÁMICA DE PROGRESIÓN Y BALANCEO (ESTRATEGIA SÁDICA)
+--------------------------------------------------------------------------------
+* Estructura de Capítulos: El juego se divide por zonas cerradas mediante misiones.
+* Invasiones Frenéticas: En el mapa abierto de exploración, el Administrador activa 
+  un temporizador invisible. Cada 5 minutos reales, una horda demoníaca cae encima 
+  del jugador por sorpresa, iniciando un combate obligatorio.
+* Escalado Dinámico de Nivel (Level Scaling): Los monstruos del mundo suben de 
+  nivel automáticamente igualando el nivel actual de tus personajes.
+* Mecánica de Dispersión y Bloqueo: Al derrotar al jefe del Capítulo 1, un Agujero 
+  Negro succiona al equipo y lo dispersa en el Mapa 2. El Administrador bloquea 
+  con un candado digital al personaje que el jugador usó antes. El jugador se ve 
+  obligado a elegir a otro héroe en solitario para sobrevivir desde nivel bajo.
+* Sincronización de Nivel (Level Cap): Los héroes fuertes que se usaron mucho 
+  quedan maxeados (congelados) temporalmente en nivel 30 cuando los encuentras, 
+  obligando a que entrenes y balancees el nivel de los personajes débiles.
+* Recompensas Temáticas (Smart Loot): Si matas a un monstruo cuerpo a cuerpo, deja 
+  caer atuendos volcánicos o rúnicos para Gradius; si es un mago, ropa de mago.
+
+4. SISTEMA DE JEFES Y ESQUEMAS ELEMENTALES INVERTIDOS
+--------------------------------------------------------------------------------
+Para romper la zona de confort del jugador, el ecosistema de debilidades altera la 
+lógica tradicional. El esquema cerrado es:
+* FUEGO es fuerte contra ➔ VIENTO
+* VIENTO es fuerte contra ➔ AGUA
+* AGUA es fuerte contra ➔ TIERRA/FUEGO
+
+* 2do Boss: Ignisdraco (Mundo Volcánico/Lava)
+  - Los monstruos son 100% inmunes al fuego y quemaduras. 
+  - El dragón vuela a larga distancia (Gradius no le llega). Posee un escudo 
+    antimágia absoluto (0 daño a hechizos directos).
+  - Mecánica de Choque Térmico: El Mago debe imbuir en Agua las flechas de Kaelen. 
+    Al recibir un ataque físico imbuido en Agua (su atributo en contra), su coraza 
+    caliente sufre un choque térmico, se agrieta y se rompe por 2 turnos, abriendo 
+    la ventana de vulnerabilidad donde el equipo puede desatar su fuerza bruta.
+
+* 3er Boss: Zephyrus (Mundo en las Nubes / Estilo Incarnam)
+  - El mapa tiene una densidad espiritual que reduce TODO el daño físico y mágico 
+    directo al 80%. Debes empezar solo con Zack y Lumina a pura suerte y aguante.
+  - Tónico de Inversión Molecular: El jugador fabrica un consumible con restos de 
+    monstruos. Al lanzárselo al jefe, lo vuelve inestable ante ataques físicos 
+    imbuidos en FUEGO.
+  - Penalización por Error: Si el jugador se confunde y golpea al jefe inestable 
+    con un elemento incorrecto, sufre "Rechazo de Maná" y PIERDE EL TURNO.
+
+5. EL CLÍMAX FINAL: POTESTAD DIVINA Y GUERREROS DIVINOS
+--------------------------------------------------------------------------------
+* El Rey Demonio (Capítulo 4): Posee inmunidad absoluta del 100% a todo daño 
+  físico, elemental y de azar de Gradius, Malakor, Kaelen y Zack.
+* La Llave Humana: Lumina es el personaje clave. El combate es una misión de 
+  escolta. El equipo usa pociones y escudos para protegerla mientras Gradius 
+  tanquea. Al limpiar las maldiciones masivas del jefe, la barra de Lumina llega 
+  al 100% y activa: **POTESTAD DIVINA**.
+* Transformación Completa: Lumina rompe el escudo del Rey Demonio e imbuye a 
+  todo el grupo con el buff global **[Alma Sagrada]**. Todos se transforman visualmente 
+  en **Guerreros Divinos** envueltos en efectos visuales de partículas de oro.
+* Estado Límite Global (Ventana Contrarreloj): Al estilo del aura de Squall, el 
+  Administrador activa un temporizador de 2 MINUTOS reales en la pantalla de la 
+  PC. Los comandos básicos se bloquean y son reemplazados por el botón [LÍMITE]. 
+  El jugador entra en un frenesí absoluto spameando los límites más rotos de los 5 
+  héroes sin gastar barra (los dados de Zack se alteran para sacar solo 6, Kaelen 
+  dispara 50 flechas automáticas a puntos débiles, etc.). Todos los golpes físicos 
+  entran modulados en Luz Sagrada.
+* Si el tiempo llega a 0:00 y el jefe vive, el bufo se apaga y el Rey Demonio hace 
+  un contraataque global catastrófico, obligándote a recargar la barra desde cero.
+
+6. EL ÚLTIMO GOLPE Y EL FIN DEL SUEÑO (ISEKAI REVERSO)
+--------------------------------------------------------------------------------
+* El sistema registra con exactitud matemática qué personaje del escuadrón asestó 
+  el ÚLTIMO GOLPE LETAL de Luz Sagrada antes de que se agoten los 2 minutos.
+* El mundo demoníaco se desintegra y el héroe que remató se eleva al vacío.
+* Cinemática de Cierre Personalizada (5 finales según el héroe): El personaje se 
+  despierta bruscamente en su cama, en su habitación del mundo real actual, 
+  sudando. Se da cuenta de que las 35 horas de campaña fueron un "sueño" vívido.
+  - Si fue Zack: Se despierta en el sofá con sus amigos jugando juegos de mesa. 
+    Le toca tirar, lanza unos dados de plástico reales y saca un 6 DOBLE PERFECTO. 
+    Mira a la pantalla del monitor, le guiña un ojo al jugador y van a los créditos.
+  - Si fue Gradius: Se despierta en su cuarto de PC y nota un destello azul rúnico 
+    en su ventana reflejado, sonriendo porque sabe que la Tierra está a salvo.
+  - El Administrador cierra el sistema de la PC con un mensaje de despedida.
+================================================================================
